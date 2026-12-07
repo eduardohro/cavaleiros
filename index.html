@@ -1,262 +1,127 @@
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cavaleiros do Futebol</title>
-    <link rel="shortcut icon" href="imagens/header/favicon.ico" type="image/x-icon">
-    <link rel="stylesheet" href="estilos/style.css">
-    <link rel="stylesheet" href="https://unpkg.com/swiper/swiper-bundle.min.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cavaleiros do Futebol | Artigos esportivos e uniformes personalizados</title>
+<meta name="description" content="Cavaleiros do Futebol: camisas, chuteiras, bolas, acessórios e kits de uniformes personalizados para o seu time. Projeto acadêmico de loja virtual.">
+<link rel="shortcut icon" href="imagens/favicon.ico" type="image/x-icon">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Oswald:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+<link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <header>
-        <div class="logo-container">
-            <img src="imagens/header/logo.png" alt="Cavaleiros do Futebol Logo" class="logo">
-            <h1>CAVALEIROS DO<span>FUTEBOL</span></h1>
-        </div>
-        <nav>
-            <ul class="nav-links">
-                <li><a href="#home">Home</a></li>
-                <li><a href="#about">Sobre</a></li>
-                <li><a href="#more">Mais</a>
-                    <ul class="submenu">
-                        <li><a href="#data" onclick="showContent('data')">Dados dos Empreendedores</a></li>
-                        <li><a href="#m-v-v" onclick="showContent('m-v-v')">Missão, Visão e Valores</a>
-                        </li>
-                        <li><a href="#cs" onclick="showContent('cs')">Capital Social</a>
-                        </li>
-                    </ul>
-                </li>
-                <li><a href="#products">Produtos</a></li>
-                <li><a href="#slide">Slide</a></li>
-            </ul>
-            <div class="menu-toggle">
-                <div class="bar"></div>
-                <div class="bar"></div>
-                <div class="bar"></div>
-            </div>
-        </nav>
-    </header>
-    <main>
-        <section id="home" class="section">
-            <div class="content element transition">
-                <h2>Bem-vindo à <br> Cavaleiros do <span>Futebol</span></h2>
-                <p>A melhor loja de artigos esportivos para campeões.</p>
-                <div class="contacts">
-                    <ul class="social">
-                        <li class="link">
-                            <a href="https://br.linkedin.com/in/eduardo-rodrigues-oliveira-28a046241" target="_blank">
-                                <i class="fab fa-linkedin"></i>
-                            </a>
-                        </li>
-                        <li class="link">
-                            <a href="mailto:rodriguesedu211@gmail.com" target="_blank">
-                                <i class="fas fa-envelope"></i>
-                            </a>
-                        </li>
-                        <li class="link">
-                            <a href="https://wa.me/qr/YZVFPMKTDZPYF1 " target="_blank">
-                                <i class="fab fa-whatsapp"></i>
-                            </a>
-                        </li>
-                    </ul>
-                </div>
-            </div>
-            <div class="image-container element transition">
-                <div class="background-images" id="background-images">
-                    <img src="imagens/home/cavaleiros.png" alt="Imagem 1" class="background-image show">
-                    <img src="imagens/home/faixada.png" alt="Imagem 2" class="background-image">
-                    <img src="imagens/home/uniforme.png" alt="Imagem 3" class="background-image">
-                </div>
-                <div class="progress-bar-container">
-                    <div class="progress-bar" id="progress-bar"></div>
-                </div>
-            </div>
-        </section>
-        <section id="about" class="section">
-            <h2 class="body">Sobre Nós</h2>
-            <div class="text">
-                <p>A Cavaleiros do Futebol é dedicada a fornecer os melhores produtos para entusiastas de futebol. Nossa missão é ajudar você a alcançar o máximo desempenho.</p>
-                <p>A criação da loja deu-se a partir de um trabalho feito para o curso de Gestão Administrativa no IFP (Instituto de Formação Profissional). O trabalho poderia ser em dupla, então o trabalho foi desenvolvido em conjunto com o Erisvan (colega de curso).</p>
-                
-                <p>A loja se trata de um negócio fictício, mas teriamos que imaginar como se fosse real, portanto nós dois começamos a desenvolver um plano de negócio detalhado, que incluía informações sobre os empreendedores, dados do empreendimento, missão, visão e valores, capital social, análise de mercado, plano de marketing, local e layout da loja, necessidade de pessoal, matriz SWOT (FOFA), estimativa de faturamento e cenários positivos e negativos.</p>
-                
-                <p>Dedicamos intensamente à pesquisa de mercado, analisando o perfil dos consumidores locais, as tendências do mercado esportivo e a concorrência existente. Com base nessa análise, desenvolvemos um plano de marketing focado em destacar a variedade e qualidade dos produtos oferecidos, além de criar campanhas que ressaltassem os valores da empresa, como a promoção da saúde e do bem-estar por meio da prática esportiva.</p>
-                
-                <p>Um dos pontos-chave do plano era a escolha do local para a loja. Após estudar diversas opções, optamos por uma localização estratégica, no centro da cidade, próxima a academias, parques e clubes esportivos, a fim de atrair um público interessado em produtos esportivos de qualidade.</p>
-                
-                <p>Além disso, investimos na criação de um layout moderno e convidativo para a loja, visando proporcionar uma experiência de compra agradável e satisfatória para os clientes.</p>
-                
-                <p>Com todos esses elementos cuidadosamente planejados e executados, estimamos um faturamento inicial promissor, principalmente considerando o cenário positivo de aumento da busca por uma vida mais saudável e ativa.</p>
-                
-                <p>No entanto, também consideramos cenários negativos, como a concorrência acirrada ou crises econômicas, e desenvolvemos estratégias para mitigar esses riscos, como ações promocionais e parcerias com influenciadores do segmento esportivo.</p>
-            </div>
-        </section>
-        <div id="more">
-            <section style="display: none;" id="data" class="category">
-                <div class="company-info">
-                    <h2 class="body">Dados do Empreendimento</h2>
-                    <div class="connector"></div>
-                    <div class="info-container">
-                        <div class="info-item" id="item1">
-                            <h3>Forma Jurídica</h3>
-                            <p>Sociedade Empresária Limitada</p>
-                        </div>
-                        <div class="info-item" id="item2">
-                            <h3>Nome</h3>
-                            <p>Cavaleiros do Futebol</p>
-                        </div>
-                        <div class="info-item" id="item3">
-                            <h3>Fundação</h3>
-                            <p>04/04/2023</p>
-                        </div>
-                        <div class="info-item" id="item4">
-                            <h3>Setor de Atividade</h3>
-                            <p>Comércio e Serviços</p>
-                        </div>
-                        <div class="info-item" id="item5">
-                            <h3>CNPJ</h3>
-                            <p>12.345.678/0001-99</p>
-                        </div>
-                    </div>
-                </div>
-            </section>
+<header id="header">
+  <div class="wrap bar">
+    <a href="#inicio" class="brand"><img src="imagens/logo.webp" alt="Logotipo Cavaleiros do Futebol"><span>CAVALEIROS DO <b>FUTEBOL</b></span></a>
+    <nav id="nav" aria-label="Menu principal">
+      <a href="#inicio">Início</a><a href="#produtos">Produtos</a><a href="#uniformes">Uniformes personalizados</a><a href="#sobre">Sobre o projeto</a><a href="#slide">Apresentação</a>
+    </nav>
+    <div class="actions">
+      <button id="btn-cart" class="icon-btn" aria-label="Abrir carrinho"><i class="fas fa-shopping-cart"></i><span id="cart-count">0</span></button>
+      <button id="burger" class="icon-btn burger" aria-label="Abrir menu"><i class="fas fa-bars"></i></button>
+    </div>
+  </div>
+</header>
 
-            <section style="display: none;" id="m-v-v" class="category">
-                    <h2 class="body">MISSÃO, VISÃO E VALORES</h2>
-                    <div class="cards">
-                        <div class="card">
-                            <h3>Missão</h3>
-                            <p>Oferecer aos apaixonados pelo futebol produtos de alta qualidade, proporcionando uma experiência de compra excepcional e promovendo a prática e o amor pelo esporte em nossa comunidade.</p>
-                        </div>
-                        <div class="card">
-                            <h3>Visão</h3>
-                            <p>Ser a loja de referência para jogadores de futebol e entusiastas, reconhecida pela variedade de produtos, atendimento personalizado e contribuição ativa para o desenvolvimento do esporte em nossa região.</p>
-                        </div>
-                        <div class="card">
-                            <h3>Valores</h3>
-                            <p>Paixão pelo Esporte<br>
-                               Compromisso com a Qualidade<br>
-                               Atendimento Excepcional<br>
-                               Inovação<br>
-                               Confiança<br>
-                               Resultado
-                            </p>
-                        </div>
-                    </div>
-            </section> 
+<main>
+<section id="inicio" class="hero wrap">
+  <div>
+    <p class="tag">Artigos esportivos</p>
+    <h1>Sua paixão pelo futebol <span>começa aqui.</span></h1>
+    <p class="lead">Camisas, chuteiras, bolas e acessórios para quem vive o futebol dentro e fora de campo, além de kits de uniformes personalizados para o seu time.</p>
+    <div class="cta"><a href="#produtos" class="btn primary">Conhecer produtos</a><a href="#uniformes" class="btn ghost">Personalizar uniforme</a></div>
+  </div>
+  <img class="hero-img" src="imagens/home/uniforme.webp" alt="Proposta de uniforme da Cavaleiros do Futebol, preto com detalhes laranja" width="900" height="573">
+</section>
 
-            <section style="display: none;" id="cs" class=" category">
-                <div class="capital-social company-info">
-                    <h2 class="body">Capital Social</h2>
-                    <div class="cards">
-                        <div class="card">
-                            <h3>EDUARDO</h3>
-                            <p>Investimento <br> <span>R$ 60.000,00</span></p>
-                            <p>Participação <br> <span>40%</span></p>
-                        </div>
-                        <div class="card">
-                            <h3>ERISVAN</h3>
-                            <p>Investimento <br> <span>R$ 50.000,00</span></p>
-                            <p>Participação <br> <span>33,3%</span></p>
-                        </div>
-                        <div class="card">
-                            <h3>Fonte dos Recursos</h3>
-                            <p>Economias Pessoais <br> <span>R$ 110.000,00</span></p>
-                            <p>Participação <br> <span>73,3%</span></p>
-                        </div>
-                        <div class="card">
-                            <h3>Empréstimo Bancário</h3>
-                            <p>Investimento <br> <span>R$ 40.000,00</span></p>
-                            <p>Participação <br> <span>26,7%</span></p>
-                        </div>
-                    </div>
-                    <div class="total-invested card">
-                        <h3>Total Investido <br> <span>R$ 150.000,00</span></h3>
-                    </div>
-                </div>
-            </section>
-        </div>
+<section class="why wrap">
+  <div><i class="fas fa-medal"></i><h3>Qualidade</h3><p>Produtos pensados para durar.</p></div>
+  <div><i class="fab fa-whatsapp"></i><h3>Atendimento personalizado</h3><p>Pedido e dúvidas pelo WhatsApp.</p></div>
+  <div><i class="fas fa-futbol"></i><h3>Variedade</h3><p>Do chute ao uniforme completo.</p></div>
+  <div><i class="fas fa-shirt"></i><h3>Personalização</h3><p>Kits para times e escolinhas.</p></div>
+</section>
 
-        <section id="products" class="section">
-            <h2 class="body">Nossos Produtos</h2>
-            <p>Explore nossa vasta gama de equipamentos esportivos, roupas e acessórios.</p>
-            <div class="product-container">
-                <div class="product-card">
-                    <img src="imagens/products/kit.png" alt="Produto 1">
-                    <h3>KIT UNIFORME PERSONALIZADO</h3>
-                    <p>Kit desenvolvido pela loja, vem com os uniformes para todo o time e inclusive para os reservas</p>
-                    <p class="price">R$250,00</p>
-                </div>
-                <div class="product-card">
-                    <img src="imagens/products/chuteira.png" alt="Produto 2">
-                    <h3>CHUTEIRAS</h3>
-                    <p>Chuteiras de todos os tamanhos, cores e marcas.</p>
-                    <p class="price">R$200,00</p>
-                </div>
-                <div class="product-card">
-                    <img src="imagens/products/bola.png" alt="Produto 3">
-                    <h3>BOLAS</h3>
-                    <p>Bolas de todos os tamanhos, cores e marcas.</p>
-                    <p class="price">R$100,00</p>
-                </div>
-                <div class="product-card">
-                    <img src="imagens/products/camisas.png" alt="Produto 4">
-                    <h3>CAMISAS DE TIME/SELEÇÃO</h3>
-                    <p>Camisas de todos os tamanhos, times e marcas.</p>
-                    <p class="price">R$200,00</p>
-                </div>
-                <div class="product-card">
-                    <img src="imagens/products/meias.png" alt="Produto 5">
-                    <h3>PAR MEIÕES</h3>
-                    <p>Meiões de todos os tamanhos, times, cores e marcas.</p>
-                    <p class="price">R$25,00</p>
-                </div>
-                <div class="product-card">
-                    <img src="imagens/products/caneleiras.png" alt="Produto 6">
-                    <h3>PAR CANELEIRAS</h3>
-                    <p>Caneleiras de todos os tamanhos, times, cores e marcas.</p>
-                    <p class="price">R$30,00</p>
-                </div>
-                <div class="product-card">
-                    <img src="imagens/products/bermuda.png" alt="Produto 7">
-                    <h3>BERMUDAS</h3>
-                    <p>Bermudas de todos os tamanhos, times, cores e marcas.</p>
-                    <p class="price">R$60,00</p>
-                </div>
-                <div class="product-card">
-                    <img src="imagens/products/caneca.png" alt="Produto 8">
-                    <h3>CANECAS DE TIME/SELEÇÃO</h3>
-                    <p>Canecas de todos os tamanhos, times, cores e marcas.</p>
-                    <p class="price">R$35,00</p>
-                </div>
-                <div class="product-card">
-                    <img src="imagens/products/luvas.png" alt="Produto 9">
-                    <h3>PAR LUVAS</h3>
-                    <p>Luvas de todos os tamanhos, times, cores e marcas.</p>
-                    <p class="price">R$80,00</p>
-                </div>
-                <div class="product-card">
-                    <img src="imagens/products/bone.png" alt="Produto 10">
-                    <h3>BONÉS</h3>
-                    <p>Bonés de todos os tamanhos, times, cores e marcas.</p>
-                    <p class="price">R$15,00</p>
-                </div>
-            </div>
-        </section>               
-        <section id="slide" class="section">
-            <div class="swiper-slide">
-                <h2 class="body">Slide do Trabalho</h2>
-                <iframe src="https://1drv.ms/p/c/70703b617d50e1c6/IQPyMpHzR6K-QLgPCYLw-bulAQMqTg73zDP8ELKMB-MLbos?wdAr=1.7777777777777777&amp;wdEaa=1" width="600px" height="367px" frameborder="0">Este é um apresentação do <a target="_blank" href="https://office.com">Microsoft Office</a> incorporado, da plataforma <a target="_blank" href="https://office.com/webapps">Office</a>.</iframe>
-                <a href="slide/PLANO DE NEGÓCIO-9.pptx" class="download-button" download>Baixar Slide</a>
-            </div>
-        </section>
-    </main>
-    <footer>
-        <p>&copy; 2024 Cavaleiros do Futebol. Todos os direitos reservados.</p><br>
-        <p>Desenvolvido por <a href="https://github.com/eduardohro" target="_blank" rel="external">Eduardo Rodrigues</a></p>
-    </footer>
-    <script src="script/script.js"></script>
+<section id="produtos" class="wrap reveal">
+  <h2 class="title">Nossos produtos</h2>
+  <div class="tools">
+    <input id="busca" type="search" placeholder="Buscar produto..." aria-label="Buscar produto">
+    <div id="cats" class="cats"></div>
+  </div>
+  <div id="grid" class="grid"></div>
+  <p id="vazio" class="empty" hidden>Nenhum produto encontrado.</p>
+</section>
+
+<section id="uniformes" class="wrap reveal">
+  <div class="uni">
+    <div>
+      <h2 class="title">Seu time, sua identidade.</h2>
+      <p class="lead">Kits completos com uniformes para o time inteiro e para os reservas, ideais para times amadores e escolinhas de futebol. Preencha o formulário e envie o pedido de orçamento direto pelo WhatsApp.</p>
+      <ul class="ticks"><li>Camisas, shorts e meiões</li><li>Nome e número dos jogadores</li><li>Cores e escudo da equipe</li></ul>
+    </div>
+    <form id="form-uni" class="form">
+      <label>Nome da equipe<input name="equipe" required></label>
+      <div class="row2">
+        <label>Nº de jogadores<input name="qtd" type="number" min="1" required></label>
+        <label>Tipo de kit<select name="tipo"><option>Uniforme completo</option><option>Somente camisas</option><option>Uniforme de goleiro</option></select></label>
+      </div>
+      <label>Cores desejadas<input name="cores" placeholder="Ex.: preto e laranja"></label>
+      <label>Nomes e números (opcional)<textarea name="lista" rows="3" placeholder="Ex.: 10 - Eduardo"></textarea></label>
+      <label>Observações<textarea name="obs" rows="2"></textarea></label>
+      <button class="btn primary" type="submit"><i class="fab fa-whatsapp"></i> Solicitar orçamento</button>
+    </form>
+  </div>
+</section>
+
+<section id="sobre" class="wrap reveal">
+  <h2 class="title">Sobre o projeto</h2>
+  <p class="notice"><i class="fas fa-circle-info"></i> A Cavaleiros do Futebol é um <strong>negócio fictício</strong>, criado como plano de negócio do curso de Gestão Administrativa no IFP (Instituto de Formação Profissional), desenvolvido em dupla com Erisvan, colega de curso.</p>
+  <div class="tabs" id="tabs" role="tablist">
+    <button class="on" data-t="t1">O trabalho</button><button data-t="t2">Empreendimento</button><button data-t="t3">Missão, visão e valores</button><button data-t="t4">Capital social</button>
+  </div>
+  <div class="panel on" id="t1">
+    <p>Desenvolvemos um plano de negócio detalhado, com informações sobre os empreendedores, dados do empreendimento, missão, visão e valores, capital social, análise de mercado, plano de marketing, local e layout da loja, necessidade de pessoal, matriz SWOT (FOFA), estimativa de faturamento e cenários positivos e negativos.</p>
+    <p>A pesquisa analisou o perfil dos consumidores locais, as tendências do mercado esportivo e a concorrência. Com base nela, o plano de marketing destacou a variedade e a qualidade dos produtos e os valores da empresa, como a promoção da saúde e do bem-estar pela prática esportiva.</p>
+    <p>A localização escolhida é estratégica: no centro da cidade, perto de academias, parques e clubes esportivos, com um layout moderno e convidativo. Também foram considerados cenários negativos, como concorrência acirrada e crises econômicas, com estratégias como promoções e parcerias com influenciadores do segmento esportivo.</p>
+  </div>
+  <div class="panel" id="t2"><div class="kv">
+    <div><span>Forma jurídica</span>Sociedade Empresária Limitada</div><div><span>Nome</span>Cavaleiros do Futebol</div><div><span>Fundação</span>04/04/2023</div><div><span>Setor de atividade</span>Comércio e Serviços</div><div><span>Natureza</span>Projeto acadêmico (fictício)</div>
+  </div></div>
+  <div class="panel" id="t3"><div class="kv">
+    <div><span>Missão</span>Oferecer aos apaixonados pelo futebol produtos de alta qualidade, com uma experiência de compra excepcional, promovendo a prática e o amor pelo esporte em nossa comunidade.</div>
+    <div><span>Visão</span>Ser a loja de referência para jogadores e entusiastas, reconhecida pela variedade, pelo atendimento personalizado e pela contribuição ao desenvolvimento do esporte em nossa região.</div>
+    <div><span>Valores</span>Paixão pelo esporte · Compromisso com a qualidade · Atendimento excepcional · Inovação · Confiança · Resultado</div>
+  </div></div>
+  <div class="panel" id="t4"><div class="kv">
+    <div><span>Eduardo</span>R$ 60.000,00 · 40%</div><div><span>Erisvan</span>R$ 50.000,00 · 33,3%</div>
+    <div><span>Economias pessoais</span>R$ 110.000,00 · 73,3%</div><div><span>Empréstimo bancário</span>R$ 40.000,00 · 26,7%</div>
+    <div class="total"><span>Total investido</span>R$ 150.000,00</div>
+  </div></div>
+</section>
+
+<section id="slide" class="wrap reveal">
+  <h2 class="title">Apresentação do trabalho</h2>
+  <div class="slide-box">
+    <iframe src="https://1drv.ms/p/c/70703b617d50e1c6/IQPyMpHzR6K-QLgPCYLw-bulAQMqTg73zDP8ELKMB-MLbos?wdAr=1.7777777777777777&amp;wdEaa=1" title="Slides do plano de negócio da Cavaleiros do Futebol" loading="lazy" allowfullscreen></iframe>
+  </div>
+  <a href="slide/PLANO DE NEGÓCIO-9.pptx" class="btn primary" download><i class="fas fa-download"></i> Baixar slide</a>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <p>&copy; <span id="ano">2026</span> Cavaleiros do Futebol, projeto acadêmico. Desenvolvido por <a href="https://github.com/eduardohro" target="_blank" rel="noopener">Eduardo Rodrigues</a>.</p>
+    <a href="https://wa.me/qr/YZVFPMKTDZPYF1" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> Atendimento</a>
+  </div>
+</footer>
+
+<div id="overlay"></div>
+<aside id="drawer" aria-label="Carrinho" aria-hidden="true">
+  <div class="dhead"><h3>Seu carrinho</h3><button id="close-cart" class="icon-btn" aria-label="Fechar carrinho"><i class="fas fa-xmark"></i></button></div>
+  <div id="items"></div>
+  <div class="dfoot"><p>Total <strong id="total">R$ 0,00</strong></p><button id="checkout" class="btn primary"><i class="fab fa-whatsapp"></i> Finalizar pelo WhatsApp</button><small>O pedido é enviado como solicitação e confirmado pelo atendimento. Não há pagamento online.</small></div>
+</aside>
+<script src="js/script.js"></script>
 </body>
 </html>
