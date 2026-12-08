@@ -15,33 +15,42 @@ const produtos = [
   { id: "canecas", nome: "Canecas de time/seleção", cat: "Acessórios", preco: 35, img: "caneca", desc: "Canecas de todos os tamanhos, times, cores e marcas." }
 ];
 
+const BASE = document.body.dataset.base || "";
 const $ = s => document.querySelector(s);
+const on = (s, ev, fn) => { const el = $(s); if (el) el.addEventListener(ev, fn); };
 const brl = v => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 const load = (k, def) => { try { return JSON.parse(localStorage.getItem(k)) ?? def; } catch (e) { return def; } };
 const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
 let cart = load("cav-cart", {}), favs = load("cav-favs", []), cat = "Todos", q = "";
 
 // ===== Catálogo, busca e filtros =====
+const cardHTML = p => `
+    <article class="pcard">
+      <button class="fav ${favs.includes(p.id) ? "on" : ""}" data-fav="${p.id}" aria-label="Favoritar ${p.nome}"><i class="fas fa-heart"></i></button>
+      <div class="pimg"><img src="${BASE}imagens/produtos/${p.img}.webp" alt="${p.nome}" loading="lazy" width="480" height="480"></div>
+      <div class="pbody"><span class="pcat">${p.cat}</span><h3>${p.nome}</h3><p>${p.desc}</p>
+        <div class="pfoot"><strong>${brl(p.preco)}</strong><button class="btn primary sm" data-add="${p.id}"><i class="fas fa-cart-plus"></i> Adicionar</button></div></div>
+    </article>`;
 const cats = ["Todos", ...new Set(produtos.map(p => p.cat)), "Favoritos"];
+const paramCat = new URLSearchParams(location.search).get("cat");
+if (paramCat && cats.includes(paramCat)) cat = paramCat;
 function renderCats() {
+  if (!$("#cats")) return;
   $("#cats").innerHTML = cats.map(c => `<button class="${c === cat ? "on" : ""}" data-c="${c}">${c === "Favoritos" ? '<i class="fas fa-heart"></i> ' : ""}${c}</button>`).join("");
 }
 function renderGrid() {
+  const g = $("#grid"), d = $("#destaques");
+  if (d) d.innerHTML = ["kit", "camisas", "chuteiras", "bolas"].map(id => cardHTML(produtos.find(p => p.id === id))).join("");
+  if (!g) return;
   const list = produtos.filter(p =>
     (cat === "Todos" || (cat === "Favoritos" ? favs.includes(p.id) : p.cat === cat)) &&
     (p.nome + " " + p.desc + " " + p.cat).toLowerCase().includes(q));
-  $("#grid").innerHTML = list.map(p => `
-    <article class="pcard">
-      <button class="fav ${favs.includes(p.id) ? "on" : ""}" data-fav="${p.id}" aria-label="Favoritar ${p.nome}"><i class="fas fa-heart"></i></button>
-      <div class="pimg"><img src="imagens/produtos/${p.img}.webp" alt="${p.nome}" loading="lazy" width="480" height="480"></div>
-      <div class="pbody"><span class="pcat">${p.cat}</span><h3>${p.nome}</h3><p>${p.desc}</p>
-        <div class="pfoot"><strong>${brl(p.preco)}</strong><button class="btn primary sm" data-add="${p.id}"><i class="fas fa-cart-plus"></i> Adicionar</button></div></div>
-    </article>`).join("");
+  g.innerHTML = list.map(cardHTML).join("");
   $("#vazio").hidden = list.length > 0;
 }
-$("#busca").addEventListener("input", e => { q = e.target.value.trim().toLowerCase(); renderGrid(); });
-$("#cats").addEventListener("click", e => { const b = e.target.closest("[data-c]"); if (b) { cat = b.dataset.c; renderCats(); renderGrid(); } });
-$("#grid").addEventListener("click", e => {
+on("#busca", "input", e => { q = e.target.value.trim().toLowerCase(); renderGrid(); });
+on("#cats", "click", e => { const b = e.target.closest("[data-c]"); if (b) { cat = b.dataset.c; renderCats(); renderGrid(); } });
+document.addEventListener("click", e => {
   const a = e.target.closest("[data-add]"), f = e.target.closest("[data-fav]");
   if (a) { cart[a.dataset.add] = (cart[a.dataset.add] || 0) + 1; save("cav-cart", cart); renderCart(); toggleCart(true); }
   if (f) { const id = f.dataset.fav; favs = favs.includes(id) ? favs.filter(x => x !== id) : [...favs, id]; save("cav-favs", favs); renderGrid(); }
@@ -54,7 +63,7 @@ function renderCart() {
   const ids = Object.keys(cart);
   $("#cart-count").textContent = ids.reduce((s, id) => s + cart[id], 0);
   $("#items").innerHTML = ids.length ? ids.map(id => { const p = produtos.find(x => x.id === id); return `
-    <div class="item"><img src="imagens/produtos/${p.img}.webp" alt="${p.nome}"><div><h4>${p.nome}</h4><span>${brl(p.preco)}</span>
+    <div class="item"><img src="${BASE}imagens/produtos/${p.img}.webp" alt="${p.nome}"><div><h4>${p.nome}</h4><span>${brl(p.preco)}</span>
       <div class="qty"><button data-q="${id}" data-d="-1" aria-label="Diminuir">−</button><b>${cart[id]}</b><button data-q="${id}" data-d="1" aria-label="Aumentar">+</button></div></div>
       <button class="rm" data-rm="${id}" aria-label="Remover ${p.nome}"><i class="fas fa-trash"></i></button></div>`; }).join("")
     : '<p class="empty">Seu carrinho está vazio.</p>';
@@ -82,17 +91,17 @@ $("#checkout").onclick = () => {
 };
 
 // ===== Orçamento de uniformes (envia pelo WhatsApp) =====
-$("#form-uni").addEventListener("submit", e => {
+on("#form-uni", "submit", e => {
   e.preventDefault();
   const d = Object.fromEntries(new FormData(e.target));
   zap(`Olá! Quero um orçamento de uniformes na Cavaleiros do Futebol:\n\nEquipe: ${d.equipe}\nJogadores: ${d.qtd}\nKit: ${d.tipo}\nCores: ${d.cores || "a definir"}\nNomes e números: ${d.lista || "a definir"}\nObservações: ${d.obs || "-"}`);
 });
 
-// ===== Abas "Sobre o projeto" =====
-$("#tabs").addEventListener("click", e => {
-  const b = e.target.closest("[data-t]"); if (!b) return;
-  document.querySelectorAll("#tabs button").forEach(x => x.classList.toggle("on", x === b));
-  document.querySelectorAll(".panel").forEach(p => p.classList.toggle("on", p.id === b.dataset.t));
+// ===== Contato (envia pelo WhatsApp) =====
+on("#form-contato", "submit", e => {
+  e.preventDefault();
+  const d = Object.fromEntries(new FormData(e.target));
+  zap(`Olá! Meu nome é ${d.nome}.\nAssunto: ${d.assunto}\n\n${d.msg}`);
 });
 
 // ===== Menu, header, ano, animação =====

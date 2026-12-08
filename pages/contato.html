@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fale conosco | Cavaleiros do Futebol</title>
+<meta name="description" content="Fale com a Cavaleiros do Futebol pelo WhatsApp.">
+<link rel="shortcut icon" href="../imagens/favicon.ico" type="image/x-icon">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Oswald:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-base="../" data-page="contato">
+<header id="header">
+  <div class="wrap bar">
+    <a href="../index.html" class="brand"><img src="../imagens/logo.webp" alt="Logotipo Cavaleiros do Futebol"><span>CAVALEIROS DO <b>FUTEBOL</b></span></a>
+    <nav id="nav" aria-label="Menu principal"><a href="../index.html" class="">Início</a><a href="produtos.html" class="">Produtos</a><a href="uniformes.html" class="">Uniformes</a><a href="sobre.html" class="">Sobre nós</a><a href="plano.html" class="">Plano de negócio</a><a href="apresentacao.html" class="">Apresentação</a><a href="contato.html" class="navcta">Fale conosco</a></nav>
+    <div class="actions">
+      <button id="btn-cart" class="icon-btn" aria-label="Abrir carrinho"><i class="fas fa-shopping-cart"></i><span id="cart-count">0</span></button>
+      <button id="burger" class="icon-btn burger" aria-label="Abrir menu"><i class="fas fa-bars"></i></button>
+    </div>
+  </div>
+</header>
+<main>
+<section class="phero"><div class="wrap"><p class="tag">Cavaleiros do Futebol</p><h1>Fale conosco</h1><p class="lead">Estamos à disposição para ajudar você a escolher.</p></div></section>
+<section class="wrap reveal"><div class="uni">
+  <div><h2 class="title">Atendimento</h2><p class="lead">Tire dúvidas, peça orçamentos ou confirme a disponibilidade de um produto. O atendimento é feito pelo WhatsApp.</p>
+    <div class="ccard"><i class="fab fa-whatsapp"></i><h3>WhatsApp</h3><p>Envie sua mensagem e responderemos o quanto antes.</p><a class="btn primary" href="https://wa.me/qr/YZVFPMKTDZPYF1" target="_blank" rel="noopener">Abrir conversa</a></div>
+    <p class="muted">Dúvidas comuns? Veja as <a href="perguntas.html"><u>perguntas frequentes</u></a>.</p></div>
+  <form id="form-contato" class="form"><h3>Enviar mensagem</h3>
+    <label>Nome<input name="nome" required></label>
+    <label>Assunto<select name="assunto"><option>Dúvida sobre produtos</option><option>Uniformes personalizados</option><option>Pedido</option><option>Outro</option></select></label>
+    <label>Mensagem<textarea name="msg" rows="4" required></textarea></label>
+    <button class="btn primary" type="submit"><i class="fab fa-whatsapp"></i> Enviar pelo WhatsApp</button></form>
+</div></section>
+</main>
+<footer>
+  <div class="wrap fgrid">
+    <div><a href="../index.html" class="brand"><img src="../imagens/logo.webp" alt="Logotipo"><span>CAVALEIROS DO <b>FUTEBOL</b></span></a>
+      <p>Artigos esportivos e uniformes personalizados. Projeto acadêmico de uma loja fictícia do curso de Gestão Administrativa (IFP).</p></div>
+    <div><h4>Loja</h4><a href="produtos.html">Produtos</a><a href="uniformes.html">Uniformes personalizados</a><a href="perguntas.html">Perguntas frequentes</a><a href="contato.html">Fale conosco</a></div>
+    <div><h4>O projeto</h4><a href="sobre.html">Sobre nós</a><a href="plano.html">Plano de negócio</a><a href="apresentacao.html">Apresentação (slide)</a></div>
+    <div><h4>Contato</h4><a href="https://wa.me/qr/YZVFPMKTDZPYF1" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> WhatsApp</a><span>Parauapebas - PA</span></div>
+  </div>
+  <div class="wrap fbottom"><p>&copy; <span id="ano">2026</span> Cavaleiros do Futebol, projeto acadêmico. Desenvolvido por <a href="https://github.com/eduardohro" target="_blank" rel="noopener">Eduardo Rodrigues</a>.</p></div>
+</footer>
+<div id="overlay"></div>
+<aside id="drawer" aria-label="Carrinho" aria-hidden="true">
+  <div class="dhead"><h3>Seu carrinho</h3><button id="close-cart" class="icon-btn" aria-label="Fechar carrinho"><i class="fas fa-xmark"></i></button></div>
+  <div id="items"></div>
+  <div class="dfoot"><p>Total <strong id="total">R$ 0,00</strong></p><button id="checkout" class="btn primary"><i class="fab fa-whatsapp"></i> Finalizar pelo WhatsApp</button><small>O pedido é enviado como solicitação e confirmado pelo atendimento. Não há pagamento online.</small></div>
+</aside>
+<script src="../js/script.js"></script>
+</body>
+</html>
